@@ -82,7 +82,7 @@ def preprocess(data_dict):
     else:
         X_cat = np.empty((len(df), 0))
 
-    # ---- Gabungkan ----
+    # ---- Gabungkan hasil akhir ----
     X_final = np.hstack([X_num, X_cat])
 
     return X_final
@@ -96,12 +96,36 @@ if st.button("Prediksi"):
     X = preprocess(input_data)
     raw_pred = model.predict(X)[0]
 
-    # Label model sudah berupa angka 0/1
+    # Label sudah berupa angka 0/1
     mapped_label = raw_pred
 
     st.subheader("Hasil Prediksi:")
 
+    # -----------------------------------------
+    # HASIL RISIKO DEPRESI
+    # -----------------------------------------
     if mapped_label == 1:
         st.error("⚠️ Anda berpotensi mengalami depresi.")
+
+        st.warning("📞 **Hotline & Layanan Bantuan Depresi (Indonesia)**")
+        st.markdown("""
+        - **Hotline Kemenkes RI**: 1500-567  
+        - **Layanan Sehat Jiwa (SEJIWA)**: 119 ext 8    
+        """)
+
+        st.info("💡 **Saran:**\n"
+                "- Cobalah berbicara dengan orang terdekat tentang apa yang Anda rasakan.\n"
+                "- Jaga pola tidur, makan bergizi, dan kurangi tekanan kerja bila memungkinkan.\n"
+                "- Pertimbangkan untuk berkonsultasi dengan psikolog atau profesional kesehatan mental.\n"
+                "- Cari bantuan segera bila pikiran negatif semakin mengganggu.")
+
     else:
         st.success("😊 Anda tidak menunjukkan tanda-tanda depresi.")
+
+        st.info("💡 **Saran untuk menjaga kesehatan mental:**\n"
+                "- Istirahat cukup dan jaga keseimbangan antara kerja & kehidupan.\n"
+                "- Lakukan olahraga ringan 20–30 menit per hari.\n"
+                "- Kelola stres dengan hobi dan aktivitas positif.\n"
+                "- Tetap bersosialisasi dengan teman atau keluarga.")
+
+
